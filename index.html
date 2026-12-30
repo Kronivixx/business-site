@@ -4,34 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Business Name</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fbf9ff;--card:#fff;--ink:#2b1b3d;--accent:#b52e62;--gold:#f2a93b;--line:#ddd3ea}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1d1429;--card:#2a1e39;--ink:#f4eefb;--accent:#ff8fb8;--line:#453458}}
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#1f4e9c;--accent:#c2185b;--gold:#c2185b;--line:#f4c2d7}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Open Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.15}
 a{color:var(--accent)}
 header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
-.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2b1b3d}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff}
 nav a{margin-right:14px;color:var(--ink);text-decoration:none}
 nav a.on{border-bottom:3px solid var(--gold)}
-main{padding:24px 5% 60px;max-width:1100px;margin:auto;min-height:65vh}
+main{min-height:65vh}
+.page{padding:24px 5% 50px;max-width:1100px;margin:auto}
+#home{padding:0 0 40px;max-width:none}
 .page{display:none}.page.on{display:block}
-.show{position:relative;height:460px;border-radius:24px;overflow:hidden;background:center/cover;display:grid;place-items:center}
+.show{position:relative;height:70vh;min-height:380px;background:center/cover;display:grid;place-items:center;text-align:center;padding:20px 60px}
 .show::before{content:"";position:absolute;inset:0;background:var(--overlay)}
-.slide{position:relative;width:76%;height:76%;border-radius:14px;background:center/cover;display:flex;align-items:flex-end;padding:18px;color:#fff;text-shadow:0 1px 6px #000;font-weight:600}
-.show button{position:absolute;top:45%}
+.hero{position:relative;color:#1f4e9c;background:rgba(255,255,255,.82);padding:20px 28px;border-radius:14px;max-width:640px}
+.show>button{position:absolute;top:47%}
+.show>#prev{left:10px}.show>#next{right:10px}
+.strip{text-align:center;padding:30px 5%;max-width:760px;margin:auto}
+#quote{min-height:130px}
+.stars button{background:none;color:var(--accent);font-size:2.2rem;padding:0 3px;border-radius:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.tile{height:240px;border-radius:16px;background:center/cover;display:flex;align-items:flex-end;padding:16px;color:#fff;text-decoration:none;text-shadow:0 1px 6px #000;font:800 1.3rem 'Bricolage Grotesque',sans-serif;border:0;cursor:pointer;text-align:left}
+.tile{height:240px;border-radius:16px;background:center/cover;display:flex;align-items:flex-end;padding:16px;color:#fff;text-decoration:none;text-shadow:0 1px 6px #000;font:800 1.3rem Montserrat,sans-serif;border:0;cursor:pointer;text-align:left}
 input,select,textarea{width:100%;padding:11px;margin:4px 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
 form{max-width:520px}
-button,.btn{background:var(--gold);color:#2b1b3d;border:0;border-radius:999px;padding:10px 20px;font:600 1rem Figtree,sans-serif;cursor:pointer;text-decoration:none}
+button,.btn{background:var(--gold);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:600 1rem 'Open Sans',sans-serif;cursor:pointer;text-decoration:none}
 .review{background:var(--card);border-left:4px solid var(--gold);padding:12px 18px;margin:12px 0}
 .hp{position:absolute;left:-9999px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:24px 5%;border-top:1px solid var(--line)}
+footer{background:#d6146c;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:24px 5%;border-top:1px solid var(--line)}
 footer div:last-child{text-align:right;margin-left:auto}
+footer a{color:#fff}
+#socials{display:flex;gap:10px;justify-content:flex-end}
+#socials a{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#fff;color:#d6146c;font-weight:800;text-decoration:none;overflow:hidden}
+#socials img{position:absolute;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff}
 </style>
 </head>
 <body>
@@ -42,13 +51,22 @@ footer div:last-child{text-align:right;margin-left:auto}
 
 <main>
 <section class="page" id="home">
-  <h1>Decorations for the days worth celebrating</h1>
   <div class="show" id="show">
-    <div class="slide" id="slide"></div>
-    <button style="left:10px" id="prev" aria-label="Previous photo">‹</button>
-    <button style="right:10px" id="next" aria-label="Next photo">›</button>
+    <div class="hero">
+      <h1 id="headline"></h1>
+      <p id="pitch"></p>
+      <a class="btn" href="#book">Book an appointment</a>
+    </div>
+    <button id="prev" aria-label="Previous photo">‹</button>
+    <button id="next" aria-label="Next photo">›</button>
   </div>
-  <p><a class="btn" href="#book">Book an appointment</a></p>
+  <div class="strip">
+    <h2>What customers say</h2>
+    <div id="quote" aria-live="polite"></div>
+    <button id="qprev" aria-label="Previous review">‹</button>
+    <button id="qnext" aria-label="Next review">›</button>
+    <p><a href="#reviews">Read all reviews or leave one</a></p>
+  </div>
 </section>
 
 <section class="page" id="about">
@@ -69,7 +87,8 @@ footer div:last-child{text-align:right;margin-left:auto}
   <form id="reviewForm">
     <label>Your name<input name="name" required maxlength="60"></label>
     <label>Event type<select name="event" class="events"></select></label>
-    <label>Rating<select name="rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label>
+    <div>Rating<div class="stars" id="stars"></div></div>
+    <input type="hidden" name="rating">
     <label>Review<textarea name="body" required maxlength="1000" rows="4"></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off">
     <button>Send review</button>
@@ -110,11 +129,12 @@ const CONFIG = {
   email: "hello@example.com",
   phone: "(000) 000-0000",
   socials: { Instagram: "https://instagram.com/", Facebook: "https://facebook.com/", TikTok: "https://tiktok.com/" },
-  supabaseUrl: "https://gohxqlntgiqnjwpnvjjc.supabase.co",   // from Supabase project settings
-  supabaseKey: "sb_publishable_j5bSaPJ8-_dJHZn1C5fcbw_zCXqxzn8",   // publishable (anon) key only, never the secret key
-  background: "images/background.jpg",
-  overlay: "rgba(43,27,61,.55)",   // translucent layer: color and strength
-  slides: [["images/slide1.jpg","Garden baby shower"],["images/slide2.jpg","Sweet sixteen"],["images/slide3.jpg","Graduation party"]],
+  supabaseUrl: "",   // from Supabase project settings
+  supabaseKey: "",   // publishable (anon) key only, never the secret key
+  headline: "Decorations for the days worth celebrating",
+  pitch: "Tell us about your event and we will make it feel special.",
+  overlay: "rgba(255,255,255,.35)",   // translucent layer: color and strength
+  slides: ["images/slide1.jpg","images/slide2.jpg","images/slide3.jpg"],   // home background photos
   times: ["10:00 AM","12:00 PM","2:00 PM","4:00 PM"],
   // id, title, cover photo, photos inside the folder
   categories: [
@@ -137,24 +157,66 @@ document.title = CONFIG.name;
 $$(".name").forEach(e => e.textContent = CONFIG.name);
 $("#initial").textContent = CONFIG.name[0];
 $$(".info").forEach(e => e.append(make("span", CONFIG.phone), make("br"), Object.assign(make("a", CONFIG.email), { href: "mailto:" + CONFIG.email })));
-for (const [n, url] of Object.entries(CONFIG.socials))
-  $("#socials").append(Object.assign(make("a", n), { href: url, target: "_blank", rel: "noopener" }), " ");
+for (const [n, url] of Object.entries(CONFIG.socials)) {
+  const a = Object.assign(make("a", n.slice(0, 2)), { href: url, target: "_blank", rel: "noopener", title: n });
+  a.setAttribute("aria-label", n);
+  const img = Object.assign(new Image(), { src: `images/icons/${n.toLowerCase()}.png`, alt: "" });
+  img.onerror = () => img.remove();
+  a.append(img);
+  $("#socials").append(a);
+}
 $$(".events").forEach(s => CONFIG.categories.forEach(c => s.add(new Option(c[1]))));
 
-// Slideshow
-$("#show").style.backgroundImage = pic(CONFIG.background);
+// Home gallery
+$("#headline").textContent = CONFIG.headline;
+$("#pitch").textContent = CONFIG.pitch;
 $("#show").style.setProperty("--overlay", CONFIG.overlay);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let i = 0;
 function slide(step) {
   i = (i + step + CONFIG.slides.length) % CONFIG.slides.length;
-  const [src, caption] = CONFIG.slides[i];
-  $("#slide").style.backgroundImage = pic(src);
-  $("#slide").textContent = caption;
+  $("#show").style.backgroundImage = pic(CONFIG.slides[i]);
 }
 slide(0);
 $("#prev").onclick = () => slide(-1);
 $("#next").onclick = () => slide(1);
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => slide(1), 5000);
+if (!still) setInterval(() => slide(1), 5000);
+
+// Home review slideshow
+let quotes = [], q = 0;
+function quote(step) {
+  const box = $("#quote");
+  if (!quotes.length) return box.textContent = "Reviews are coming soon.";
+  q = (q + step + quotes.length) % quotes.length;
+  const r = quotes[q];
+  box.replaceChildren(make("div", "★".repeat(r.rating) + "☆".repeat(5 - r.rating)), make("p", r.body), make("strong", `${r.name}, ${r.event}`));
+}
+async function loadQuotes() {
+  if (db) quotes = (await db.from("reviews").select("name,rating,body,event").order("created_at", { ascending: false }).limit(10)).data || [];
+  quote(0);
+}
+loadQuotes();
+$("#qprev").onclick = () => quote(-1);
+$("#qnext").onclick = () => quote(1);
+if (!still) setInterval(() => { if (!$(".strip:hover, .strip:focus-within")) quote(1); }, 6000);
+
+// Clickable stars
+const form = $("#reviewForm");
+function setStars(n) {
+  form.elements.rating.value = n || "";
+  [...$("#stars").children].forEach((b, k) => {
+    b.textContent = k < n ? "★" : "☆";
+    b.setAttribute("aria-pressed", k < n);
+  });
+}
+for (let n = 1; n <= 5; n++) {
+  const b = make("button", "☆");
+  b.type = "button";
+  b.setAttribute("aria-label", n + (n > 1 ? " stars" : " star"));
+  b.onclick = () => setStars(n);
+  $("#stars").append(b);
+}
+setStars(0);
 
 // Catalog folders
 function catalog(id, all) {
@@ -195,9 +257,10 @@ function handle(form, table, done, after) {
     e.preventDefault();
     const status = form.querySelector("[role=status]"), row = Object.fromEntries(new FormData(form));
     if (row.website) return;
+    if (table === "reviews" && !row.rating) return status.textContent = "Tap a star to choose a rating.";
     delete row.website;
     if (!db) return status.textContent = "Connect Supabase first.";
-    const button = form.querySelector("button");
+    const button = form.querySelector("button:not([type=button])");
     button.disabled = true;
     const { error } = await db.from(table).insert(row);
     button.disabled = false;
@@ -206,7 +269,7 @@ function handle(form, table, done, after) {
     if (after) after();
   };
 }
-handle($("#reviewForm"), "reviews", "Thank you! Your review will show after it is checked.");
+handle($("#reviewForm"), "reviews", "Thank you! Your review will show after it is checked.", () => { if (!form.elements.name.value) setStars(0); });
 
 // Booking: only open times are listed
 const day = $("#bookForm [name=day]"), slot = $("#bookForm [name=slot]");
