@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif}
 h1,h2,h3{font-family:'Lilita One',system-ui,sans-serif;line-height:1.15}
-a{color:var(--accent)}
+a{color:var(--accent)}\
 header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
 .logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff}
@@ -66,6 +66,14 @@ footer a{color:#fff}
 #socials a{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#fff;color:#a8328e;font-weight:800;text-decoration:none;overflow:hidden}
 #socials img{position:absolute;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff}
 .logo b{background:url("images/logo.png") center/contain no-repeat;color:transparent;border-radius:0}
+  .grid.posts .post{position:relative;height:340px;padding:8px;border-radius:20px;cursor:pointer;background:repeating-linear-gradient(135deg,#5fcfd0 0 16px,#fff 16px 24px,#a8328e 24px 40px,#fff 40px 48px)}
+.front,.back{height:100%;background:#fff;color:#1d4e6b;border-radius:14px;overflow:hidden}
+.front .photo{height:72%;background:center/cover}
+.front strong,.front small{display:block;padding:4px 14px 0}
+.back{position:absolute;inset:8px;height:auto;padding:16px;overflow:auto;display:none}
+.post:hover .back,.post:focus-visible .back,.post.open .back{display:block}
+.back p{margin:0;padding:6px 0;border-bottom:1px solid #c4ebeb}
+.back b{display:block;color:#a8328e;font-size:.75rem;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -382,7 +390,42 @@ day.onchange = () => {
   openTimes();
 };
 handle($("#bookForm"), "bookings", "Booked! We will contact you to confirm.", openTimes);
+// ===== EVENT DETAILS: edit this list =====
+const DETAILS = {
+  "images/baby/1.jpg": { title: "Pink Cloud Shower", "Tent size": "10 x 20 ft", "Theme": "Clouds and balloons", "Starting price": "$000" },
+  "images/baby/2.jpg": { title: "Teddy Bear Picnic", "Theme": "Teddy bears", "Includes": "Backdrop and dessert table" }
+};
 
+function postcard(src, info) {
+  const card = make("div", "", "post"), front = make("div", "", "front"), back = make("div", "", "back");
+  const photo = make("div", "", "photo");
+  photo.style.backgroundImage = pic(src);
+  front.append(photo, make("strong", info.title || "Event photo"), make("small", "Hover or tap to learn more"));
+  back.append(make("strong", info.title || "Event photo"));
+  for (const [label, value] of Object.entries(info)) {
+    if (label === "title") continue;
+    const row = make("p", "");
+    row.append(make("b", label), make("span", value));
+    back.append(row);
+  }
+  const link = make("a", "View full photo");
+  link.href = src;
+  link.target = "_blank";
+  link.onclick = e => e.stopPropagation();
+  back.append(link);
+  card.tabIndex = 0;
+  card.onclick = () => card.classList.toggle("open");
+  card.append(front, back);
+  return card;
+}
+
+const basicCatalog = catalog;
+catalog = function (id) {
+  basicCatalog(id);
+  const cat = CONFIG.categories.find(c => c[0] === id);
+  $("#tiles").classList.toggle("posts", !!cat);
+  if (cat) $("#tiles").replaceChildren(...cat[3].map(src => postcard(src, DETAILS[src] || {})));
+};
 // Page switching
 function route() {
   const [page, sub] = (location.hash.slice(1) || "home").split("/");
