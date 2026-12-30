@@ -337,7 +337,7 @@ const today = new Date();
 let view = new Date(today.getFullYear(), today.getMonth(), 1), taken = [], ready = false;
 const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
 day.min = iso(tomorrow);
-const open = d => CONFIG.times.filter(x => !taken.some(t => t.day === d && t.slot === x));
+const open = d => taken.filter(t => t.day === d).map(t => t.slot);
 function draw() {
   const y = view.getFullYear(), m = view.getMonth();
   $("#month").textContent = view.toLocaleString("en-US", { month: "long", year: "numeric" });
@@ -362,7 +362,7 @@ async function openTimes() {
   const asked = view;
   ready = false; draw();
   if (db) {
-    const { data, error } = await db.rpc("month_slots", { a: iso(asked), b: iso(new Date(asked.getFullYear(), asked.getMonth() + 1, 0)) });
+    const { data, error } = await db.rpc("available_slots", { a: iso(asked), b: iso(new Date(asked.getFullYear(), asked.getMonth() + 1, 0)) });
     if (asked !== view) return;
     if (error) return $("#month").textContent = "Calendar could not load.";
     taken = data;
