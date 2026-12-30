@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Business Name</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Lilita+One&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#1d4e6b;--accent:#a8328e;--gold:#a8328e;--line:#c4ebeb;--aqua:#e1f6f7;--teal:#5fcfd0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Lilita One',system-ui,sans-serif;line-height:1.15}
+a{color:var(--accent)}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff}
+nav a{margin-right:14px;color:var(--ink);text-decoration:none}
+nav a.on{border-bottom:3px solid var(--gold)}
+main{min-height:65vh}
+.page{padding:24px 5% 50px;max-width:1100px;margin:auto}
+#home{padding:0 0 40px;max-width:none}
+.page{display:none}.page.on{display:block}
+#home{padding:0 0 40px;max-width:none}
+h1,h2,h3{font-weight:400}
+.stripe{height:14px;background:repeating-linear-gradient(135deg,var(--teal) 0 28px,#fff 28px 40px,var(--accent) 40px 68px,#fff 68px 80px)}
+.show{position:relative;background:var(--aqua) center/cover;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;padding:50px 6%}
+.show::before{content:"";position:absolute;inset:0;background:var(--overlay)}
+.hero,.frame{position:relative;flex:1 1 320px;max-width:540px;min-width:0}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:8px 0}
+.script{font:2rem Yellowtail,cursive;color:var(--accent)}
+.frame{border:10px solid #fff;border-radius:22px;box-shadow:16px 18px 0 var(--accent);background:#fff}
+#slide{height:380px;border-radius:14px;background:center/cover}
+.arrow{width:42px;height:42px;padding:0;font-size:1.5rem}
+.frame .arrow{position:absolute;top:44%}
+#prev{left:8px}#next{right:8px}
+#dots{position:absolute;bottom:10px;width:100%;display:flex;justify-content:center;gap:8px}
+#dots i{width:26px;height:8px;border-radius:9px;background:#fff9}
+#dots i.on{background:var(--teal)}
+.strip,.collage{padding:36px 5%;max-width:1100px;margin:auto;text-align:center}
+#quote{display:flex;justify-content:center;align-items:center;gap:18px;min-height:340px;margin-bottom:12px}
+.card{flex:0 0 250px;min-height:320px;padding:22px;border-radius:20px;background:var(--aqua);border-top:8px solid var(--accent);overflow-wrap:anywhere;overflow:auto;max-height:380px}
+.card.side{opacity:.35;transform:scale(.86)}
+@media(max-width:700px){.card.side{display:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.tile{height:250px;border-radius:18px;background:center/cover;display:flex;align-items:flex-end;padding:16px;color:#fff;text-decoration:none;text-shadow:0 1px 6px #000;font:1.4rem 'Lilita One',sans-serif}
+.tile:nth-child(3n+1){transform:rotate(-1.2deg)}.tile:nth-child(3n){transform:rotate(1.2deg)}
+.tile.more{background:var(--accent);align-items:center;justify-content:center;text-shadow:none;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 20px}
+.cal b{text-align:center;font-size:.8rem}
+.cal button{background:var(--aqua);color:var(--ink);border-radius:8px;padding:8px 0;min-height:58px;font-size:.95rem}
+.cal button small{display:block;font-size:.65rem}
+.cal button:disabled{background:#f3f3f3;color:#999;cursor:default}
+.cal button.pick{background:var(--accent);color:#fff}
+.stars button{background:none;color:var(--accent);font-size:2.2rem;padding:0 3px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.tile{height:240px;border-radius:16px;background:center/cover;display:flex;align-items:flex-end;padding:16px;color:#fff;text-decoration:none;text-shadow:0 1px 6px #000;font:800 1.3rem 'Lilita One',sans-serif;border:0;cursor:pointer;text-align:left}
+input,select,textarea{width:100%;padding:11px;margin:4px 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+form{max-width:520px}
+button,.btn{background:var(--gold);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:600 1rem 'DM Sans',sans-serif;cursor:pointer;text-decoration:none}
+.review{background:var(--card);border-left:4px solid var(--gold);padding:12px 18px;margin:12px 0}
+.hp{position:absolute;left:-9999px}
+footer{background:#a8328e;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:24px 5%;border-top:1px solid var(--line)}
+footer div:last-child{text-align:right;margin-left:auto}
+footer a{color:#fff}
+#socials{display:flex;gap:10px;justify-content:flex-end}
+#socials a{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#fff;color:#a8328e;font-weight:800;text-decoration:none;overflow:hidden}
+#socials img{position:absolute;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><b id="initial"></b><span class="name"></span></a>
+  <nav><a href="#home">Home</a><a href="#about">About us</a><a href="#catalog">Catalog</a><a href="#reviews">Reviews</a><a href="#book">Booking</a><a href="#contact">Contact us</a></nav>
+</header>
+<div class="stripe"></div>
+
+<main>
+<section class="page" id="home">
+  <div class="show" id="show">
+    <div class="hero">
+      <div class="script" id="eyebrow"></div>
+      <h1 id="headline"></h1>
+      <p id="pitch"></p>
+      <a class="btn" href="#book">Book now</a> <a class="btn" href="#catalog">Explore options</a>
+    </div>
+    <div class="frame">
+      <div id="slide" role="img" aria-label="Photos of past events"></div>
+      <button class="arrow" id="prev" aria-label="Previous photo">‹</button>
+      <button class="arrow" id="next" aria-label="Next photo">›</button>
+      <div id="dots"></div>
+    </div>
+  </div>
+  <div class="stripe"></div>
+  <div class="strip">
+    <div class="script">kind words</div>
+    <h2>What our clients say</h2>
+    <div id="quote"></div>
+    <button class="arrow" id="qprev" aria-label="Previous review">‹</button>
+    <a class="btn" href="#reviews">Write a review</a>
+    <button class="arrow" id="qnext" aria-label="Next review">›</button>
+  </div>
+  <div class="collage">
+    <h2>Find your celebration</h2>
+    <div class="grid" id="homeTiles"></div>
+  </div>
+</section>
+
+<section class="page" id="about">
+  <h1>About us</h1>
+  <p>Tell your story here: who you are, how you started, and what you love about planning events.</p>
+</section>
+
+<section class="page" id="catalog">
+  <h1 id="catTitle">Catalog</h1>
+  <p id="back"><a href="#catalog">Back to all event types</a></p>
+  <div class="grid" id="tiles"></div>
+</section>
+
+<section class="page" id="reviews">
+  <h1>Reviews</h1>
+  <div id="list"></div>
+  <h2>Leave a review</h2>
+  <form id="reviewForm">
+    <label>Your name<input name="name" required maxlength="60"></label>
+    <label>Event type<select name="event" class="events"></select></label>
+    <div>Rating<div class="stars" id="stars"></div></div>
+    <input type="hidden" name="rating">
+    <label>Review<textarea name="body" required maxlength="1000" rows="4"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off">
+    <button>Send review</button>
+    <p role="status"></p>
+  </form>
+</section>
+
+<section class="page" id="book">
+  <h1 id="bookTitle"></h1>
+  <p id="bookText"></p>
+  <button class="arrow" id="mprev" aria-label="Previous month">‹</button>
+  <strong id="month"></strong>
+  <button class="arrow" id="mnext" aria-label="Next month">›</button>
+  <div class="cal" id="cal"></div>
+  <form id="bookForm">
+    <label>Date<input type="date" name="day" required></label>
+    <label>Open times<select name="slot" required></select></label>
+    <label>Name<input name="name" required maxlength="60"></label>
+    <label>Email or phone<input name="contact" required maxlength="100"></label>
+    <label>Event type<select name="event" class="events"></select></label>
+    <button>Book this time</button>
+    <p role="status"></p>
+  </form>
+</section>
+
+<section class="page" id="contact">
+  <h1>Contact us</h1>
+  <p>Questions about an event? Reach us here.</p>
+  <p class="info"></p>
+</section>
+</main>
+
+<div class="stripe"></div>
+<footer>
+  <div><span class="name"></span></div>
+  <div><p class="info"></p><p id="socials"></p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== EDIT THIS SECTION =====
+const CONFIG = {
+  name: "Your Business Name",
+  email: "hello@example.com",
+  phone: "(000) 000-0000",
+  socials: { Instagram: "https://instagram.com/", Facebook: "https://facebook.com/", TikTok: "https://tiktok.com/" },
+  supabaseUrl: "",   // from Supabase project settings
+  supabaseKey: "",   // publishable (anon) key only, never the secret key
+  eyebrow: "event decor",
+  bookTitle: "Book a consultation",
+  bookText: "Pick a day, then an open time to talk about your event.",
+  season: "everyday",   // change to "easter" or "newyear"
+  seasons: { everyday: "images/background.jpg", easter: "images/easter.jpg", newyear: "images/newyear.jpg" },
+  headline: "Decorations for the days worth celebrating",
+  pitch: "Tell us about your event and we will make it feel special.",
+  overlay: "rgba(225,246,247,.75)",   // last number: how faded the background art is
+  slides: ["images/slide1.jpg","images/slide2.jpg","images/slide3.jpg"],   // home background photos
+  times: ["10:00 AM","12:00 PM","2:00 PM","4:00 PM"],
+  // id, title, cover photo, photos inside the folder
+  categories: [
+    ["baby-showers","Baby showers","images/baby/cover.jpg",["images/baby/1.jpg","images/baby/2.jpg"]],
+    ["birthdays","Birthdays","images/birthday/cover.jpg",["images/birthday/1.jpg","images/birthday/2.jpg"]],
+    ["graduations","Graduations","images/grad/cover.jpg",["images/grad/1.jpg","images/grad/2.jpg"]],
+    ["weddings","Weddings","images/wedding/cover.jpg",["images/wedding/1.jpg"]],
+    ["holidays","Holidays","images/holiday/cover.jpg",["images/holiday/1.jpg"]]
+  ],
+  shownFirst: 5
+};
+// =============================
+
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const pic = src => `url("${src}"), linear-gradient(135deg,#7a4a9e,#d6457a)`;
+const db = CONFIG.supabaseUrl && window.supabase ? supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey) : null;
+const make = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+document.title = CONFIG.name;
+$$(".name").forEach(e => e.textContent = CONFIG.name);
+$("#initial").textContent = CONFIG.name[0];
+$$(".info").forEach(e => e.append(make("span", CONFIG.phone), make("br"), Object.assign(make("a", CONFIG.email), { href: "mailto:" + CONFIG.email })));
+for (const [n, url] of Object.entries(CONFIG.socials)) {
+  const a = Object.assign(make("a", n.slice(0, 2)), { href: url, target: "_blank", rel: "noopener", title: n });
+  a.setAttribute("aria-label", n);
+  const img = Object.assign(new Image(), { src: `images/icons/${n.toLowerCase()}.png`, alt: "" });
+  img.onerror = () => img.remove();
+  a.append(img);
+  $("#socials").append(a);
+}
+$$(".events").forEach(s => CONFIG.categories.forEach(c => s.add(new Option(c[1]))));
+
+// Home gallery
+for (const k of ["eyebrow","headline","pitch","bookTitle","bookText"]) $("#" + k).textContent = CONFIG[k];
+$("#show").style.backgroundImage = `url("${CONFIG.seasons[CONFIG.season]}")`;
+$("#show").style.setProperty("--overlay", CONFIG.overlay);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let i = 0, q = 0, quotes = [];
+function slide(step) {
+  i = (i + step + CONFIG.slides.length) % CONFIG.slides.length;
+  $("#slide").style.backgroundImage = pic(CONFIG.slides[i]);
+  $("#dots").replaceChildren(...CONFIG.slides.map((_, k) => make("i", "", k === i ? "on" : "")));
+}
+slide(0);
+$("#prev").onclick = () => slide(-1);
+$("#next").onclick = () => slide(1);
+
+// Review cards: previous and next are faded
+function quote(step) {
+  const box = $("#quote"), n = quotes.length;
+  if (!n) return box.textContent = "Reviews are coming soon.";
+  q = (q + step + n) % n;
+  box.replaceChildren(...(n > 1 ? [-1, 0, 1] : [0]).map(o => {
+    const r = quotes[(q + o + n) % n], card = make("div", "", o ? "card side" : "card");
+    card.append(make("div", "★".repeat(r.rating) + "☆".repeat(5 - r.rating)), make("p", r.body), make("strong", `${r.name}, ${r.event}`));
+    return card;
+  }));
+}
+async function loadQuotes() {
+  if (db) quotes = (await db.from("reviews").select("name,rating,body,event").order("created_at", { ascending: false }).limit(10)).data || [];
+  quote(0);
+}
+loadQuotes();
+$("#qprev").onclick = () => quote(-1);
+$("#qnext").onclick = () => quote(1);
+if (!still) {
+  setInterval(() => { if (!$(".frame:hover, .frame:focus-within")) slide(1); }, 5000);
+  setInterval(() => { if (!$(".strip:hover, .strip:focus-within")) quote(1); }, 6000);
+}
+
+// Clickable stars
+const form = $("#reviewForm");
+function setStars(n) {
+  form.elements.rating.value = n || "";
+  [...$("#stars").children].forEach((b, k) => {
+    b.textContent = k < n ? "★" : "☆";
+    b.setAttribute("aria-pressed", k < n);
+  });
+}
+for (let n = 1; n <= 5; n++) {
+  const b = make("button", "☆");
+  b.type = "button";
+  b.setAttribute("aria-label", n + (n > 1 ? " stars" : " star"));
+  b.onclick = () => setStars(n);
+  $("#stars").append(b);
+}
+setStars(0);
+
+// Catalog folders
+function tile(box, text, src, href) {
+  const t = make("a", text, src ? "tile" : "tile more");
+  if (src) t.style.backgroundImage = pic(src);
+  t.href = href;
+  box.append(t);
+  return t;
+}
+function folders(box, list) {
+  box.replaceChildren();
+  list.forEach(c => tile(box, c[1], c[2], "#catalog/" + c[0]));
+}
+folders($("#homeTiles"), CONFIG.categories.slice(0, CONFIG.shownFirst));
+tile($("#homeTiles"), "See other categories →", "", "#catalog");
+function catalog(id) {
+  const box = $("#tiles"), cat = CONFIG.categories.find(c => c[0] === id);
+  $("#back").hidden = !cat;
+  $("#catTitle").textContent = cat ? cat[1] : "Catalog";
+  if (!cat) return folders(box, CONFIG.categories);
+  box.replaceChildren();
+  cat[3].forEach(src => {
+    const t = tile(box, "", src, src);
+    t.target = "_blank";
+    t.setAttribute("aria-label", cat[1] + " photo");
+  });
+}
+
+// Reviews
+async function loadReviews() {
+  const list = $("#list");
+  if (!db) return list.textContent = "Reviews will appear here once Supabase is connected.";
+  const { data, error } = await db.from("reviews").select("name,rating,body,event").order("created_at", { ascending: false });
+  if (error) return list.textContent = "Reviews could not load. Try refreshing.";
+  list.replaceChildren(...data.map(r => {
+    const d = make("div", "", "review");
+    d.append(make("strong", `${"★".repeat(r.rating)} ${r.name}, ${r.event}`), make("p", r.body));
+    return d;
+  }));
+  if (!data.length) list.textContent = "No reviews yet. Be the first.";
+}
+
+function handle(form, table, done, after) {
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const status = form.querySelector("[role=status]"), row = Object.fromEntries(new FormData(form));
+    if (row.website) return;
+    if (table === "reviews" && !row.rating) return status.textContent = "Tap a star to choose a rating.";
+    delete row.website;
+    if (!db) return status.textContent = "Connect Supabase first.";
+    const button = form.querySelector("button:not([type=button])");
+    button.disabled = true;
+    const { error } = await db.from(table).insert(row);
+    button.disabled = false;
+    status.textContent = !error ? done : error.code === "23505" ? "That time was just taken. Pick another." : "That did not send. Please try again.";
+    if (!error) form.reset();
+    if (after) after();
+  };
+}
+handle($("#reviewForm"), "reviews", "Thank you! Your review will show after it is checked.", () => { if (!form.elements.name.value) setStars(0); });
+
+// Booking calendar
+const day = $("#bookForm [name=day]"), slot = $("#bookForm [name=slot]");
+const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+const today = new Date();
+let view = new Date(today.getFullYear(), today.getMonth(), 1), taken = [], ready = false;
+const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+day.min = iso(tomorrow);
+const open = d => CONFIG.times.filter(x => !taken.some(t => t.day === d && t.slot === x));
+function draw() {
+  const y = view.getFullYear(), m = view.getMonth();
+  $("#month").textContent = view.toLocaleString("en-US", { month: "long", year: "numeric" });
+  const cells = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x => make("b", x));
+  for (let k = 0; k < view.getDay(); k++) cells.push(make("span", ""));
+  for (let n = 1; n <= new Date(y, m + 1, 0).getDate(); n++) {
+    const d = iso(new Date(y, m, n)), b = make("button", n, d === day.value ? "pick" : "");
+    const count = open(d).length;
+    b.type = "button";
+    b.disabled = !ready || d < day.min || !count;
+    if (ready && d >= day.min) b.append(make("small", count ? count + " open" : "full"));
+    b.onclick = () => { day.value = d; times(); draw(); };
+    cells.push(b);
+  }
+  $("#cal").replaceChildren(...cells);
+}
+function times() {
+  slot.replaceChildren(...(day.value && ready ? open(day.value) : []).map(x => new Option(x)));
+  if (day.value && ready && !slot.length) slot.add(new Option("Fully booked, pick another date", ""));
+}
+async function openTimes() {
+  const asked = view;
+  ready = false; draw();
+  if (db) {
+    const { data, error } = await db.rpc("month_slots", { a: iso(asked), b: iso(new Date(asked.getFullYear(), asked.getMonth() + 1, 0)) });
+    if (asked !== view) return;
+    if (error) return $("#month").textContent = "Calendar could not load.";
+    taken = data;
+  }
+  ready = true; times(); draw();
+}
+function turn(n) {
+  view = new Date(view.getFullYear(), view.getMonth() + n, 1);
+  day.value = ""; times(); openTimes();
+}
+$("#mprev").onclick = () => turn(-1);
+$("#mnext").onclick = () => turn(1);
+day.onchange = () => {
+  if (!day.value) return times();
+  view = new Date(day.value.slice(0, 4), day.value.slice(5, 7) - 1, 1);
+  openTimes();
+};
+handle($("#bookForm"), "bookings", "Booked! We will contact you to confirm.", openTimes);
+
+// Page switching
+function route() {
+  const [page, sub] = (location.hash.slice(1) || "home").split("/");
+  $$(".page").forEach(p => p.classList.toggle("on", p.id === page));
+  $$("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + page));
+  if (page === "catalog") catalog(sub);
+  if (page === "reviews") loadReviews();
+  if (page === "book") openTimes();
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
